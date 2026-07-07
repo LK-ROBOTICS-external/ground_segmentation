@@ -60,23 +60,24 @@ typename pcl::PointCloud<PointT>::Ptr ProcessCloudProcessor<PointT>::filterCloud
   bool invertCropBox
 )
 {
+  typename pcl::PointCloud<PointT>::Ptr cloud_cropped(new pcl::PointCloud<PointT>());
   typename pcl::PointCloud<PointT>::Ptr cloud_filtered(new pcl::PointCloud<PointT>());
   pcl::CropBox<PointT> roi;
+  roi.setInputCloud(cloud);
   roi.setMin(minPoint);
   roi.setMax(maxPoint);
   roi.setNegative(invertCropBox);
+  roi.filter(*cloud_cropped);
 
   if (downSampleInputCloud) {
     pcl::VoxelGrid<PointT> sor;
-    sor.setInputCloud(cloud);
+    sor.setInputCloud(cloud_cropped);
     sor.setLeafSize(filterRes, filterRes, filterRes);
     sor.filter(*cloud_filtered);
-    roi.setInputCloud(cloud_filtered);
+    return cloud_filtered;
   } else {
-    roi.setInputCloud(cloud);
+    return cloud_cropped;
   }
-  roi.filter(*cloud_filtered);
-  return cloud_filtered;
 }
 
 template<typename PointT>

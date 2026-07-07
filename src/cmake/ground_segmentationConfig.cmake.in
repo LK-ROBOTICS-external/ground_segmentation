@@ -2,7 +2,7 @@
 
 include(CMakeFindDependencyMacro)
 
-find_dependency(PCL REQUIRED)
+find_dependency(PCL REQUIRED COMPONENTS common filters features kdtree segmentation)
 find_dependency(Boost REQUIRED)
 find_dependency(nanoflann REQUIRED)
 

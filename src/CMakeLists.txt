@@ -3,8 +3,8 @@ project(ground_segmentation VERSION 0.1.0 LANGUAGES CXX)
 
 find_package(PCL REQUIRED COMPONENTS
   common
-  io
   filters
+  features
   kdtree
   segmentation
 )
@@ -70,9 +70,9 @@ install(
 )
 
 set(PKG_CONFIG_DEPS
-    pcl_io-${PCL_VERSION_MAJOR}.${PCL_VERSION_MINOR}
     pcl_common-${PCL_VERSION_MAJOR}.${PCL_VERSION_MINOR}
     pcl_filters-${PCL_VERSION_MAJOR}.${PCL_VERSION_MINOR}
+    pcl_features-${PCL_VERSION_MAJOR}.${PCL_VERSION_MINOR}
     pcl_kdtree-${PCL_VERSION_MAJOR}.${PCL_VERSION_MINOR}
     pcl_segmentation-${PCL_VERSION_MAJOR}.${PCL_VERSION_MINOR}
 )

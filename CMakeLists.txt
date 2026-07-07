@@ -9,7 +9,9 @@ option(BUILD_DOCS_ONLY "Build documentation only" OFF)
 
 if(NOT BUILD_DOCS_ONLY)
     add_subdirectory(src)
-    add_subdirectory(test)
+    if(BUILD_TESTING)
+        add_subdirectory(test)
+    endif()
 endif()
 
 find_package(Doxygen)
